@@ -54,7 +54,7 @@ The tool descriptions, `frontitude --help`, and the docs at https://developer.fr
 
 ## Version check
 
-These skills are version 1.0.0.
+These skills are version 1.1.0.
 
 Frontitude's server instructions end with a line "Frontitude skills: version X.Y.Z." If that version is newer than this one, tell the user once, in a line or two, how to update for the way they installed the skills, then carry on:
 

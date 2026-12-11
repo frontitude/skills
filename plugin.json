@@ -1,8 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "frontitude",
-  "version": "1.0.0",
-  "description": "Work on your product's UX copy in Frontitude from your AI agent: write copy that follows your style guide, audit copy in code or in Frontitude, tidy your copy library, and sync copy with your code. Frontitude is where product teams manage their UX content from design to development.",
+  "version": "1.1.0",
+  "license": "MIT",
+  "description": "Work on your product copy in Frontitude from your AI agent: write copy that follows your style guide, audit copy in code or in Frontitude, tidy your copy library, and sync copy with your code. Frontitude is where product teams manage their UX content from design to development.",
   "author": { "name": "Frontitude", "url": "https://www.frontitude.com" },
   "homepage": "https://developer.frontitude.com/",
   "repository": "https://github.com/frontitude/skills",
