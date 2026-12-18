@@ -115,7 +115,8 @@ You need a Frontitude account. The style guide and audit tools appear only where
 - You sign in with OAuth in your browser. There is no API key.
 - The MCP server holds nothing between requests.
 - An editor or an admin can switch AI tools on or off for the whole workspace.
-- Some skills may have your agent run the Frontitude CLI. You install the CLI yourself, and it talks to Frontitude.
+- Some skills (`frontitude-setup`, `frontitude-audit` and `frontitude-write-copy`) may have your agent run the Frontitude CLI, `@frontitude/cli`. You install the CLI yourself. It talks to `https://app.frontitude.com`, which is Frontitude's own service. It sends the entries of your strings files: key, text, language and file path. An audit can also send the git commit id.
+- Some MCP tools start Frontitude's own AI features: audits, style guide improvements, auto-translation and component search. These send the content they work on to Frontitude's AI providers: Anthropic, Microsoft Azure OpenAI and Cohere. The privacy policy says these providers may not use your content to train their models.
 
 Read the [privacy policy](https://www.frontitude.com/privacy-policy) and the [security page](https://security.frontitude.com) for how Frontitude handles your data.
 
