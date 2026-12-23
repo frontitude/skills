@@ -54,7 +54,7 @@ The tool descriptions. These skills never fetch web pages or run commands to get
 
 ## Version check
 
-These skills are version 1.1.3.
+These skills are version 1.1.4.
 
 Frontitude's server instructions end with a line "Frontitude skills: version X.Y.Z." If that version is newer than this one, tell the user once, in a line or two, how to update for the way they installed the skills, then carry on. The user runs the update. Never run one of these commands yourself:
 
