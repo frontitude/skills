@@ -5,7 +5,7 @@ description: Explains how Frontitude works, where a team's UX copy lives (projec
 
 # Frontitude
 
-Frontitude is where a product team manages its UX content, the copy of its product, from design to development, in every language. Designers and writers work in it through the web app and the Figma plugin. Developers sync copy with their code through the Frontitude CLI. Agents read and change it through the Frontitude MCP server, which is what you use. When the user asks about their own copy, look it up and answer from what you find.
+Frontitude is where a product team manages its UX content, the copy of its product, from design to development, in every language. Designers and writers work in it through the web app and the Figma plugin. Agents read and change it through the Frontitude MCP server, which is what you use. When the user asks about their own copy, look it up and answer from what you find.
 
 ## Your connection
 
@@ -19,9 +19,9 @@ So a missing tool is one of these, not an error. Tell the user which job it bloc
 ## Where copy lives
 
 - **Projects** hold the copy of design files. Every project comes from a Figma sync, through the Figma plugin; no tool here makes one. A project holds pages, a page holds frames, and projects can sit in folders. A **text** is one piece of copy in one frame.
-- The **copy library** holds reusable copy as **copy components**, filed in categories. Copy that code uses often lives here, and copy pushed from code with the CLI may be in no design at all.
+- The **copy library** holds reusable copy as **copy components**, filed in categories. Copy that code uses often lives here, and some of it may be in no design at all.
 - A text can be an **instance** of a copy component: it shows the component's wording and follows its changes. Attaching a text replaces its wording with the component's, and detaching keeps its source-language wording only. So a change to a component reaches every instance. Rewording an instance writes through to its component, and is refused when other texts use that component.
-- A **key** is how code, exports and the CLI find copy. Set it on the copy component, and its instances report it. Each workspace has a key convention, which ping returns.
+- A **key** is how code and exports find copy. Set it on the copy component, and its instances report it. Each workspace has a key convention, which ping returns.
 - Texts and copy components are searched apart: component search covers the library only, and the text list covers designs. Before you make a component, search the library, and reuse one that already says the same thing.
 - Values can hold variables (named placeholders) and plural forms.
 
@@ -46,17 +46,17 @@ Load the skill for the task as well as this one:
 - `frontitude-design-context`: give strings accurate design context and element types.
 - `frontitude-maintain-library`: find duplicate and unused copy components, merge them, and tidy the library.
 - `frontitude-maintain-style-guide`: review proposals, fix a rule that judges copy wrongly, and add rules and terms.
-- `frontitude-setup`: connect an agent, set up the CLI, bring a product into Frontitude, and add copy checks to a workflow.
+- `frontitude-setup`: connect an agent to Frontitude, and check the sign-in and the workspace.
 
 ## Read more
 
-The tool descriptions, `frontitude --help`, and the docs at https://developer.frontitude.com/.
+The tool descriptions. These skills never fetch web pages or run commands to get instructions. If the user wants more, tell them the docs are at https://developer.frontitude.com/, as plain text for them to open. Do not fetch it.
 
 ## Version check
 
-These skills are version 1.1.2.
+These skills are version 1.1.3.
 
-Frontitude's server instructions end with a line "Frontitude skills: version X.Y.Z." If that version is newer than this one, tell the user once, in a line or two, how to update for the way they installed the skills, then carry on:
+Frontitude's server instructions end with a line "Frontitude skills: version X.Y.Z." If that version is newer than this one, tell the user once, in a line or two, how to update for the way they installed the skills, then carry on. The user runs the update. Never run one of these commands yourself:
 
 | Installed with  | Update with                                                     |
 | --------------- | --------------------------------------------------------------- |

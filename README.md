@@ -2,7 +2,7 @@
 
 [Frontitude](https://www.frontitude.com) is where product teams manage their UX content, from design to development, in every language. It keeps a team's copy in one place: the copy in their Figma designs, a library of reusable copy that their code uses, its translations and review status, and the style guide the copy should follow.
 
-Teams work in Frontitude through its web app and its Figma plugin, and developers sync copy with their code through the Frontitude CLI. This plugin connects your AI agent to the same workspace. The MCP server lets the agent read and change your copy. The skills teach it how to do Frontitude work well.
+Teams work in Frontitude through its web app and its Figma plugin. This plugin connects your AI agent to the same workspace. The MCP server lets the agent read and change your copy. The skills teach it how to do Frontitude work well.
 
 ## MCP server
 
@@ -69,21 +69,20 @@ Other agents that take a remote MCP server by URL use the same endpoint. You nee
 - Give copy accurate design context, so the right rules apply to it.
 - Find duplicate and unused copy in your library, and merge or clean it up.
 - Review proposed style guide changes, fix a rule that flags good copy, and add rules and terms.
-- Connect your repo with the Frontitude CLI, so copy moves between Frontitude and your strings files.
 
 Every change your agent makes in Frontitude is attributed to you.
 
 ## Skills
 
-| Skill                             | Use it to                                                                         |
-| --------------------------------- | --------------------------------------------------------------------------------- |
-| `frontitude`                      | Learn how Frontitude works, and pick the skill for a task                         |
-| `frontitude-write-copy`           | Write or change UI copy that follows your style guide                             |
-| `frontitude-audit`                | Audit copy in code or in Frontitude, and work through the findings                |
-| `frontitude-design-context`       | Say what each string is and where it shows, so the right rules apply              |
-| `frontitude-maintain-library`     | Find duplicate and unused copy components, and keep the library tidy              |
-| `frontitude-maintain-style-guide` | Review proposals, fix rules that judge copy wrongly, and add rules and terms      |
-| `frontitude-setup`                | Connect your agent, set up the CLI, bring a product in, and add checks to your CI |
+| Skill                             | Use it to                                                                    |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| `frontitude`                      | Learn how Frontitude works, and pick the skill for a task                    |
+| `frontitude-write-copy`           | Write or change UI copy that follows your style guide                        |
+| `frontitude-audit`                | Audit copy in code or in Frontitude, and work through the findings           |
+| `frontitude-design-context`       | Say what each string is and where it shows, so the right rules apply         |
+| `frontitude-maintain-library`     | Find duplicate and unused copy components, and keep the library tidy         |
+| `frontitude-maintain-style-guide` | Review proposals, fix rules that judge copy wrongly, and add rules and terms |
+| `frontitude-setup`                | Connect your agent to Frontitude                                             |
 
 You do not need to name a skill. Ask in your own words, such as "check the copy in my change", and the agent picks the skill.
 
@@ -115,7 +114,7 @@ You need a Frontitude account. The style guide and audit tools appear only where
 - You sign in with OAuth in your browser. There is no API key.
 - The MCP server holds nothing between requests.
 - An editor or an admin can switch AI tools on or off for the whole workspace.
-- Some skills (`frontitude-setup`, `frontitude-audit` and `frontitude-write-copy`) may have your agent run the Frontitude CLI, `@frontitude/cli`. You install the CLI yourself. It talks to `https://app.frontitude.com`, which is Frontitude's own service. It sends the entries of your strings files: key, text, language and file path. An audit can also send the git commit id.
+- The skills fetch no web pages and run no commands to get instructions. They use their own text and the MCP tool descriptions. They never install or run the Frontitude CLI.
 - Some MCP tools start Frontitude's own AI features: audits, style guide improvements, auto-translation and component search. These send the content they work on to Frontitude's AI providers: Anthropic, Microsoft Azure OpenAI and Cohere. The privacy policy says these providers may not use your content to train their models.
 
 Read the [privacy policy](https://www.frontitude.com/privacy-policy) and the [security page](https://security.frontitude.com) for how Frontitude handles your data.
@@ -139,4 +138,4 @@ Frontitude tells your agent which version of the skills is current, and your age
 
 ## Docs
 
-The developer docs, with the MCP server and the CLI: https://developer.frontitude.com/
+The developer docs: https://developer.frontitude.com/

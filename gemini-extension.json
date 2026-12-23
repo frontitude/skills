@@ -1,6 +1,6 @@
 {
   "name": "frontitude",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "Work on your product copy in Frontitude from your AI agent: write copy that follows your style guide, audit copy in code or in Frontitude, tidy your copy library, and sync copy with your code. Frontitude is where product teams manage their UX content from design to development.",
   "mcpServers": {
     "frontitude": { "httpUrl": "https://mcp.frontitude.com/mcp" }

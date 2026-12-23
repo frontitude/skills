@@ -21,7 +21,7 @@ In code, the place where the string's key is used usually settles it: the screen
 ## Two common cases
 
 - **Copy synced from Figma.** Frontitude guesses its context from the design. Those guesses can be wrong or vague. Where you can see how the copy is really used, in the code or the product, make the context more accurate.
-- **Copy that exists only in code**, pushed to the library with the CLI or created by an agent. Frontitude has no design to guess from, so it has no context until someone gives it.
+- **Copy that exists only in code**, added to the library from code or created by an agent. Frontitude has no design to guess from, so it has no context until someone gives it.
 
 `frontitude_list_components` and `frontitude_list_texts` can list the strings with missing context and those with stale context. `frontitude_preview_audit` shows the strings that lack context a rule needs. When there are many, agree with the user where to start. `frontitude_get_component` and `frontitude_get_text` show a string's context now, and whether a person gave it or Frontitude guessed it from the design. Write context with `frontitude_set_design_context`, the description and the element type together.
 
