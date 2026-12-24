@@ -6,7 +6,7 @@ Teams work in Frontitude through its web app and its Figma plugin. This plugin c
 
 ## MCP server
 
-Frontitude runs a remote MCP server. There is nothing to install.
+Frontitude runs a remote MCP server that your agent connects to by URL.
 
 - Endpoint: `https://mcp.frontitude.com/mcp`
 - Transport: Streamable HTTP
@@ -16,51 +16,19 @@ The server lets an agent read and change the copy in your Frontitude workspace: 
 
 ### Connect
 
-**Claude Code**
+Each agent has its own short guide in the Frontitude docs. You need a Frontitude account.
 
-```bash
-claude mcp add --transport http frontitude https://mcp.frontitude.com/mcp
-```
+- [Connecting overview](https://developer.frontitude.com/mcp/connecting)
+- [Claude (claude.ai and Claude Desktop)](https://developer.frontitude.com/mcp/connecting/claude)
+- [Claude Code](https://developer.frontitude.com/mcp/connecting/claude-code)
+- [Codex](https://developer.frontitude.com/mcp/connecting/codex)
+- [Cursor](https://developer.frontitude.com/mcp/connecting/cursor)
+- [Gemini CLI](https://developer.frontitude.com/mcp/connecting/gemini-cli)
+- [VS Code](https://developer.frontitude.com/mcp/connecting/vs-code)
+- [ChatGPT](https://developer.frontitude.com/mcp/connecting/chatgpt)
+- [Any other agent that takes a remote MCP server by URL](https://developer.frontitude.com/mcp/connecting/other)
 
-**VS Code** (`.vscode/mcp.json`)
-
-```json
-{
-  "servers": {
-    "frontitude": { "type": "http", "url": "https://mcp.frontitude.com/mcp" }
-  }
-}
-```
-
-**Cursor** (`mcp.json`, or Settings > Cursor Settings > MCP)
-
-```json
-{
-  "mcpServers": {
-    "frontitude": { "url": "https://mcp.frontitude.com/mcp" }
-  }
-}
-```
-
-**Claude (claude.ai and Claude Desktop):** open [Frontitude in Claude's directory](https://claude.ai/directory/14da2446-5b2c-4b4c-a388-d15a7645ee41) and select Connect. If your company has to approve it first, Claude shows Request instead. Then sign in when Claude sends you to Frontitude. If your organization does not allow directory connectors, add a custom connector instead: Customize > Connectors > Add custom connector, then paste `https://mcp.frontitude.com/mcp` and sign in with Frontitude.
-
-**Codex**
-
-```bash
-codex mcp add frontitude --url https://mcp.frontitude.com/mcp
-codex mcp login frontitude
-```
-
-Or add it to `~/.codex/config.toml`, then run `codex mcp login frontitude`:
-
-```toml
-[mcp_servers.frontitude]
-url = "https://mcp.frontitude.com/mcp"
-```
-
-**ChatGPT:** open the [Frontitude plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b1520d3513c8191ba55f451c13dc3e7) (or Plugins in the sidebar), select Install plugin, select Connect if ChatGPT asks, and sign in with Frontitude. The plugin brings the MCP server and the skills. A workspace admin can block a plugin or its app, and ChatGPT then shows "Disabled by admin".
-
-Other agents that take a remote MCP server by URL use the same endpoint. You need a Frontitude account. The plugin below adds the skills on top of this server.
+The plugin adds the skills on top of this server.
 
 ## What your agent can do
 
@@ -86,24 +54,9 @@ Every change your agent makes in Frontitude is attributed to you.
 
 You do not need to name a skill. Ask in your own words, such as "check the copy in my change", and the agent picks the skill.
 
-## Install
+## Plugin and skills
 
-Install the plugin, which brings the MCP server and all the skills. If your agent takes skills only, install all of them and connect the MCP server: the skills work together.
-
-| Agent                  | How                                                                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Claude Code            | `/plugin marketplace add frontitude/skills`, then `/plugin install frontitude@frontitude`                                                         |
-| Gemini CLI             | `gemini extensions install https://github.com/frontitude/skills`                                                                                  |
-| Antigravity CLI        | `agy plugin install https://github.com/frontitude/skills`                                                                                         |
-| VS Code (Copilot)      | Command Palette: **Chat: Install Plugin from Source**, then paste `https://github.com/frontitude/skills`                                          |
-| Any agent, skills only | `npx skills add frontitude/skills`, then [connect the MCP server](https://developer.frontitude.com/mcp/connecting)                                |
-| Cursor                 | The Cursor plugin manifest is in this repo, for the Cursor Marketplace. It is not listed there yet, so [connect the MCP server](#connect) by hand |
-| Kiro                   | [Connect the MCP server](#connect) by hand                                                                                                        |
-| Codex                  | `codex plugin marketplace add frontitude/skills`, then `codex plugin add frontitude@frontitude`, or install it from `/plugins`                    |
-| Claude                 | Claude Code: the row above. claude.ai and Claude Desktop: [connect from the official listing](#connect). Not in the Claude plugin directory yet.  |
-| ChatGPT                | Install the [Frontitude plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b1520d3513c8191ba55f451c13dc3e7) from the ChatGPT plugin directory   |
-
-You need a Frontitude account. The style guide and audit tools appear only where your workspace has them turned on.
+The plugin brings the MCP server and all the skills. The guides above show how to add Frontitude to each agent. If your agent takes skills only, use all of them and connect the MCP server: the skills work together.
 
 ## Data
 
@@ -114,28 +67,19 @@ You need a Frontitude account. The style guide and audit tools appear only where
 - You sign in with OAuth in your browser. There is no API key.
 - The MCP server holds nothing between requests.
 - An editor or an admin can switch AI tools on or off for the whole workspace.
-- The skills fetch no web pages and run no commands to get instructions. They use their own text and the MCP tool descriptions. They never install or run the Frontitude CLI.
+- The skills fetch no web pages and never run anything on your computer. They use their own text and the MCP tool descriptions.
 - Some MCP tools start Frontitude's own AI features: audits, style guide improvements, auto-translation and component search. These send the content they work on to Frontitude's AI providers: Anthropic, Microsoft Azure OpenAI and Cohere. The privacy policy says these providers may not use your content to train their models.
 
 Read the [privacy policy](https://www.frontitude.com/privacy-policy) and the [security page](https://security.frontitude.com) for how Frontitude handles your data.
 
 ## Sign in
 
-The first time your agent uses Frontitude, it opens a browser for you to sign in. If it does not, sign in from the agent's MCP screen: `/mcp` in Claude Code, `/mcp auth frontitude` in Gemini CLI.
+The first time your agent uses Frontitude, it opens a browser for you to sign in. If it does not, the [connecting guides](https://developer.frontitude.com/mcp/connecting) say where to sign in for your agent.
 
 ## Update
 
-Frontitude tells your agent which version of the skills is current, and your agent tells you once when yours is older.
-
-| Installed with  | Update with                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------- |
-| Claude Code     | `/plugin marketplace update frontitude`, or turn on auto-update in `/plugin` > Marketplaces |
-| Gemini CLI      | `gemini extensions update frontitude`                                                       |
-| Antigravity CLI | `agy plugin install https://github.com/frontitude/skills` again                             |
-| Codex           | `codex plugin marketplace upgrade frontitude`                                               |
-| VS Code         | Command Palette: **Chat: Update Plugins**                                                   |
-| `npx skills`    | `npx skills update`                                                                         |
+Frontitude tells your agent which version of the skills is current, and your agent tells you once when yours is older. The [connecting guides](https://developer.frontitude.com/mcp/connecting) are the place to start for how your agent updates its plugins.
 
 ## Docs
 
-The developer docs: https://developer.frontitude.com/
+The developer docs are at [developer.frontitude.com](https://developer.frontitude.com/).

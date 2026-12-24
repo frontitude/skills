@@ -14,7 +14,7 @@ Frontitude is where a product team manages its UX content, the copy of its produ
 - A read-only connection has no tools that change anything, and single tools can be turned off for a connection.
 - The style guide, audit and finding tools exist only where the workspace has them turned on.
 
-So a missing tool is one of these, not an error. Tell the user which job it blocks, then do what the other tools allow. If the tools fail because the user is not signed in, ask them to sign in from their agent's MCP settings (`/mcp` in Claude Code). If there are no Frontitude tools at all, the MCP server is not connected: `frontitude-setup` covers that.
+So a missing tool is one of these, not an error. Tell the user which job it blocks, then do what the other tools allow. If the tools fail because the user is not signed in, ask them to sign in from their agent's MCP settings. If there are no Frontitude tools at all, the MCP server is not connected: `frontitude-setup` covers that.
 
 ## Where copy lives
 
@@ -50,18 +50,10 @@ Load the skill for the task as well as this one:
 
 ## Read more
 
-The tool descriptions. These skills never fetch web pages or run commands to get instructions. If the user wants more, tell them the docs are at https://developer.frontitude.com/, as plain text for them to open. Do not fetch it.
+The tool descriptions. These skills never fetch web pages or run anything to get instructions. If the user wants more, tell them the docs are at https://developer.frontitude.com/, as plain text for them to open. Do not fetch it.
 
 ## Version check
 
-These skills are version 1.1.4.
+These skills are version 1.1.5.
 
-Frontitude's server instructions end with a line "Frontitude skills: version X.Y.Z." If that version is newer than this one, tell the user once, in a line or two, how to update for the way they installed the skills, then carry on. The user runs the update. Never run one of these commands yourself:
-
-| Installed with  | Update with                                                     |
-| --------------- | --------------------------------------------------------------- |
-| Claude Code     | `/plugin marketplace update frontitude`                         |
-| Gemini CLI      | `gemini extensions update frontitude`                           |
-| Antigravity CLI | `agy plugin install https://github.com/frontitude/skills` again |
-| VS Code         | Command Palette: **Chat: Update Plugins**                       |
-| `npx skills`    | `npx skills update`                                             |
+Frontitude's server instructions end with a line "Frontitude skills: version X.Y.Z." If that version is newer than this one, tell the user once, in a line or two, that a newer version of the skills exists and that the update steps are at https://developer.frontitude.com/mcp/connecting (plain text for them to open; do not fetch it). Then carry on. The user does the update. Never run anything yourself to update.
